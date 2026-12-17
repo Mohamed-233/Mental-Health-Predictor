@@ -1,196 +1,85 @@
-# 🧠 Mental Health Prediction System
+# Mental Health Predictor
 
-A Machine Learning project that predicts potential mental health conditions based on user-selected symptoms.
+A machine learning project that predicts a likely mental health condition from the symptoms a user selects, and reports how confident the model is.
 
-The project includes data preprocessing, exploratory data analysis (EDA), machine learning model comparison, and an interactive GUI built with Python.
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
+![XGBoost](https://img.shields.io/badge/XGBoost-189FDD)
+![License: MIT](https://img.shields.io/badge/License-MIT-green)
 
-> ⚠️ **Disclaimer:** This project is for educational purposes only and should not be considered a medical diagnosis tool.
+> **Disclaimer:** this project is for education only. It is not a medical diagnosis tool, and its output is not medical advice.
 
----
+<p align="center">
+  <img src="docs/images/prediction-gui.png" alt="Prediction interface: name, age, gender and a list of symptom checkboxes with a Predict button" width="820">
+</p>
 
-# 🚀 Features
+## Results
 
-- Data Cleaning & Preprocessing
-- Exploratory Data Analysis (EDA)
-- Data Visualization
-- Feature Scaling
-- Label Encoding
-- Machine Learning Model Comparison
-- Interactive Prediction GUI
-- Confidence Score Prediction
-- Model Saving & Loading using Joblib
+The dataset has **8,219 patient records** (after removing duplicates), **185 binary symptom features** and **22 classes**: 21 conditions plus *No illness*. Six models were trained on the same split and compared on test accuracy:
 
----
+| Model | Test accuracy |
+| --- | --- |
+| **Support Vector Machine** | **97.7%** |
+| K-Nearest Neighbors | 97.6% |
+| Random Forest | 97.4% |
+| XGBoost | 97.0% |
+| Logistic Regression | 96.0% |
+| Decision Tree | 83.3% |
 
-# 🛠️ Technologies Used
+The SVM is the model saved in `models/` and used by the prediction interface.
 
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Scikit-learn
-- XGBoost
-- Joblib
-- ipywidgets
+## What the notebook covers
 
----
+1. **Data cleaning:** missing values and duplicate records.
+2. **Exploratory analysis:** class distribution, symptom frequencies and a correlation heatmap.
+3. **Preprocessing:** label encoding of the target and `StandardScaler` for the distance- and margin-based models.
+4. **Model comparison:** the six models above, with classification reports.
+5. **Persistence:** the model, scaler and label encoder saved with `joblib`.
+6. **Interactive prediction:** an `ipywidgets` form that returns the predicted condition and its confidence.
 
-# 🤖 Machine Learning Models
+<table>
+<tr>
+<td><img src="docs/images/disease-distribution.png" alt="Bar chart of records per condition: about 380 to 390 each, and about 120 for No illness"></td>
+<td><img src="docs/images/class-balance.png" alt="Pie chart showing each condition at about 4.7 percent of the data"></td>
+</tr>
+<tr>
+<td align="center"><sub>Records per condition</sub></td>
+<td align="center"><sub>Classes are almost evenly balanced</sub></td>
+</tr>
+</table>
 
-The project compares the performance of multiple machine learning algorithms:
+## Run it
 
-- Logistic Regression
-- Decision Tree
-- Random Forest
-- K-Nearest Neighbors (KNN)
-- Support Vector Machine (SVM)
-- XGBoost
-
-The best-performing model is selected for prediction.
-
----
-
-# 📊 Data Preprocessing
-
-The dataset was prepared using the following steps:
-
-- Handling missing values
-- Removing duplicate records
-- Label Encoding
-- Feature Scaling using StandardScaler
-- Splitting the dataset into Training and Testing sets
-
----
-
-# 📈 Exploratory Data Analysis (EDA)
-
-The project includes several visualizations to better understand the dataset, including:
-
-- Disease Distribution
-- Symptom Analysis
-- Correlation Heatmap
-- Count Plots
-- Pie Charts
-- Model Accuracy Comparison
-
----
-
-# 💻 Prediction Interface
-
-The application provides an easy-to-use interface where users can:
-
-- Enter their name
-- Enter age
-- Select gender
-- Choose symptoms
-- Predict the most likely mental health condition
-- Display the prediction confidence score
-
-### Example Output
-
-```
-Name: Mano
-Age: 21
-Gender: Male
-
-Predicted Disease:
-Obsessive-Compulsive Disorder (OCD)
-
-Confidence:
-92.41%
-```
-
----
-
-# ⚙️ Installation
-
-Clone the repository:
+You need Python 3.10 or newer.
 
 ```bash
-git clone https://github.com/YourUsername/Mental-Health-Prediction.git
-```
-
-Move into the project directory:
-
-```bash
-cd Mental-Health-Prediction
-```
-
-Install the required libraries:
-
-```bash
+git clone https://github.com/Mohamed-233/Mental-Health-Predictor.git
+cd Mental-Health-Predictor
 pip install -r requirements.txt
+jupyter notebook notebook/mental_health_predictor.ipynb
 ```
 
-Launch Jupyter Notebook:
+Run the cells from top to bottom. The last cell opens the prediction form.
 
-```bash
-jupyter notebook
-```
-
----
-
-# 📦 Requirements
+## Project structure
 
 ```
-pandas
-numpy
-matplotlib
-seaborn
-scikit-learn
-xgboost
-ipywidgets
-joblib
+Mental-Health-Predictor/
+├── data/illness_dataset.csv        # symptoms (0/1) and the Disease label
+├── models/                         # trained SVM, scaler and label encoder
+├── notebook/mental_health_predictor.ipynb
+├── docs/images/                    # screenshots used in this README
+└── requirements.txt
 ```
 
----
+## Next steps
 
-# 🎯 Future Improvements
+- Cross-validation and hyperparameter tuning instead of a single split
+- Explain predictions with SHAP
+- A Streamlit web app so it runs without Jupyter
 
-- Improve prediction accuracy
-- Hyperparameter tuning
-- Cross Validation
-- Explainable AI (SHAP)
-- Streamlit Web Application
-- Real-time Prediction API
-- Larger Dataset Integration
+## Author
 
----
+**Mohamed Ahmed Fawzy**, Computer Science student: [GitHub](https://github.com/Mohamed-233) · [LinkedIn](https://www.linkedin.com/in/mohamed-ahmed-540631438/)
 
-# 📸 Screenshots
-
-Add screenshots of your project here:
-
-- Data Visualization
-- Correlation Heatmap
-- Model Comparison
-- GUI Interface
-- Prediction Result
-
----
-
-# 📄 License
-
-This project is intended for educational and portfolio purposes only.
-
----
-
-# 👨‍💻 Author
-
-**Mohamed Ahmed**
-
-Computer Science Student
-
-### Skills
-
-- Python
-- Data Analysis
-- Machine Learning
-- Artificial Intelligence
-
-Open to internships, freelance opportunities, and AI/Data Science projects.
-
----
-
-⭐ If you found this project useful, don't forget to give it a **Star** on GitHub.
+Released under the [MIT License](LICENSE).
